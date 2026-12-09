@@ -916,12 +916,12 @@ bool CGlkApp::CanOutputChar(glui32 c)
   CWinGlkMainWnd* pMainWnd = (CWinGlkMainWnd*)AfxGetMainWnd();
   if (pMainWnd)
   {
-    TextOutput& TextOut = pMainWnd->GetTextOut();
+    CWinGlkTextOutput& TextOut = pMainWnd->GetTextOut();
     return TextOut.CanOutput(dc.GetSafeHdc(),c);
   }
   else
   {
-    TextOutput TextOut;
+    static CWinGlkTextOutput TextOut;
     return TextOut.CanOutput(dc.GetSafeHdc(),c);
   }
 

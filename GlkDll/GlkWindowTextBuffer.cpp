@@ -2648,8 +2648,3 @@ int CWinGlkBufferDC::GetStyleFontSize(void) const
 {
   return m_Style.m_Size;
 }
-
-bool CWinGlkBufferDC::UseFontSubstitution(void) const
-{
-  return m_Style.m_Proportional;
-}

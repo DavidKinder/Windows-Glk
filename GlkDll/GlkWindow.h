@@ -11,6 +11,7 @@
 #define WINGLK_WINDOW_H_
 
 #include "GlkGraphic.h"
+#include "GlkMainWnd.h"
 #include "GlkStyle.h"
 
 extern "C"
@@ -285,10 +286,11 @@ public:
   virtual CString GetFontName(void) const = 0;
   virtual void SetFontStyles(LOGFONT& Font) = 0;
   virtual int GetStyleFontSize(void) const = 0;
-  virtual bool UseFontSubstitution(void) const = 0;
 
   BOOL TextOut(int x, int y, LPCSTR lpszString, int nCount);
+  BOOL TextOut(int x, int y, const CString& str);
   CSize GetTextExtent(LPCSTR lpszString, int nCount) const;
+  CSize GetTextExtent(const CString& str) const;
 
   BOOL TextOut(int x, int y, LPCWSTR lpszString, int nCount);
   BOOL TextOut(int x, int y, const CStringW& str);
@@ -296,12 +298,14 @@ public:
   CSize GetTextExtent(const CStringW& str) const;
 
 public:
-  TEXTMETRIC m_FontMetrics;
+  CWinGlkMainWnd* m_pMainWnd;
   CWinGlkWnd* m_pWnd;
-  CFont* m_pFont;
-  CFont* m_pOldFont;
   CWinGlkStyle m_Style;
   CDisplay m_Display;
+
+  TEXTMETRIC m_FontMetrics;
+  CFont* m_pFont;
+  CFont* m_pOldFont;
 
 protected:
   CFont* m_Fonts[style_NUMSTYLES * 2];

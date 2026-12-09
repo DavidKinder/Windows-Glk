@@ -696,8 +696,3 @@ int CWinGlkGridDC::GetStyleFontSize(void) const
 {
   return m_iSize;
 }
-
-bool CWinGlkGridDC::UseFontSubstitution(void) const
-{
-  return false;
-}

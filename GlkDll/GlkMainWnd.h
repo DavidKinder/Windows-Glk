@@ -11,8 +11,8 @@
 #define WINGLK_MAINWND_H_
 
 #include "GlkGraphic.h"
+#include "GlkTextOutput.h"
 #include "MenuBar.h"
-#include "TextOutput.h"
 #include "Resource.h"
 
 /////////////////////////////////////////////////////////////////////////////
@@ -83,7 +83,7 @@ public:
 
   void SetWindowMask(CWinGlkGraphic* pGraphic);
 
-  TextOutput& GetTextOut(void) { return m_TextOut; }
+  CWinGlkTextOutput& GetTextOut(void) { return m_TextOut; }
 
 // Generated message map functions
 protected:
@@ -129,7 +129,7 @@ protected:
   CRgn m_Mask;
   UINT m_CodePage;
   int m_dpi;
-  TextOutput m_TextOut;
+  CWinGlkTextOutput m_TextOut;
   CRect m_NormalSize;
   CWnd* m_ModalDialog;
 };

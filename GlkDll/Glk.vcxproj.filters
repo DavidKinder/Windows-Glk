@@ -361,9 +361,6 @@
     <ClCompile Include="..\..\..\Libraries\mfc\MenuBar.cpp">
       <Filter>Libraries\MFC</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Libraries\mfc\TextOutput.cpp">
-      <Filter>Libraries\MFC</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\Libraries\mfc\ScaleGfx.cpp">
       <Filter>Libraries\MFC</Filter>
     </ClCompile>
@@ -377,6 +374,9 @@
       <Filter>Windows Glk\Source Files</Filter>
     </ClCompile>
     <ClCompile Include="GlkGraphicCustom.cpp">
+      <Filter>Windows Glk\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GlkTextOutput.cpp">
       <Filter>Windows Glk\Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -489,9 +489,6 @@
     <ClInclude Include="..\..\..\Libraries\mfc\MenuBar.h">
       <Filter>Libraries\MFC</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Libraries\mfc\TextOutput.h">
-      <Filter>Libraries\MFC</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\..\Libraries\mfc\ScaleGfx.h">
       <Filter>Libraries\MFC</Filter>
     </ClInclude>
@@ -505,6 +502,9 @@
       <Filter>Windows Glk\Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GlkGraphicCustom.h">
+      <Filter>Windows Glk\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GlkTextOutput.h">
       <Filter>Windows Glk\Header Files</Filter>
     </ClInclude>
   </ItemGroup>

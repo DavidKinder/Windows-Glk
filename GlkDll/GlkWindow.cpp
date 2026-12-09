@@ -1181,6 +1181,7 @@ CTextColours* CTextColours::CopyOrNull(void) const
 
 CWinGlkDC::CWinGlkDC(CWinGlkWnd* pWnd) : m_Display(style_Normal,0,NULL)
 {
+  m_pMainWnd = (CWinGlkMainWnd*)AfxGetApp()->GetMainWnd();
   m_pWnd = pWnd;
   m_pFont = NULL;
   m_pOldFont = NULL;
@@ -1334,26 +1335,27 @@ CWinGlkStyle* CWinGlkDC::GetStyleFromWindow(int iStyle)
 
 BOOL CWinGlkDC::TextOut(int x, int y, LPCSTR lpszString, int nCount)
 {
-  return ::TextOut(m_hDC,x,y,lpszString,nCount);
+  return m_pMainWnd->GetTextOut().TextOut(m_hDC,x,y,lpszString,nCount);
+}
+
+BOOL CWinGlkDC::TextOut(int x, int y, const CString& str)
+{
+  return TextOut(x,y,str,(int)str.GetLength());
 }
 
 CSize CWinGlkDC::GetTextExtent(LPCSTR lpszString, int nCount) const
 {
-  SIZE size;
-  ::GetTextExtentPoint32(m_hDC,lpszString,nCount,&size);
-  return size;
+  return m_pMainWnd->GetTextOut().GetTextExtent(m_hDC,lpszString,nCount);
+}
+
+CSize CWinGlkDC::GetTextExtent(const CString& str) const
+{
+  return GetTextExtent(str,(int)str.GetLength());
 }
 
 BOOL CWinGlkDC::TextOut(int x, int y, LPCWSTR lpszString, int nCount)
 {
-  if (UseFontSubstitution())
-  {
-    ((CWinGlkMainWnd*)AfxGetApp()->GetMainWnd())->GetTextOut().
-      TextOut(m_hDC,x,y,lpszString,nCount);
-    return TRUE;
-  }
-  else
-    return ::TextOutW(m_hDC,x,y,lpszString,nCount);
+  return m_pMainWnd->GetTextOut().TextOut(m_hDC,x,y,lpszString,nCount);
 }
 
 BOOL CWinGlkDC::TextOut(int x, int y, const CStringW& str)
@@ -1363,17 +1365,7 @@ BOOL CWinGlkDC::TextOut(int x, int y, const CStringW& str)
 
 CSize CWinGlkDC::GetTextExtent(LPCWSTR lpszString, int nCount) const
 {
-  if (UseFontSubstitution())
-  {
-    return ((CWinGlkMainWnd*)AfxGetApp()->GetMainWnd())->GetTextOut().
-      GetTextExtent(m_hDC,lpszString,nCount);
-  }
-  else
-  {
-    SIZE size;
-    ::GetTextExtentPoint32W(m_hDC,lpszString,nCount,&size);
-    return size;
-  }
+  return m_pMainWnd->GetTextOut().GetTextExtent(m_hDC,lpszString,nCount);
 }
 
 CSize CWinGlkDC::GetTextExtent(const CStringW& str) const

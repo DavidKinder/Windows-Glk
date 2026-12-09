@@ -297,7 +297,6 @@ public:
   virtual CString GetFontName(void) const;
   virtual void SetFontStyles(LOGFONT& Font);
   virtual int GetStyleFontSize(void) const;
-  virtual bool UseFontSubstitution(void) const;
 };
 
 #endif // WINGLK_WINDOW_TEXTBUFFER_H_
